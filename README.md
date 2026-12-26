@@ -1,36 +1,28 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Silky View
 
-## Getting Started
+用 View Transition API 体验明暗主题切换。点击风景或右上角的主题开关即可试用，支持键盘操作。圆形扩散从点击处开始，键盘预览默认以视口中心为起点。
 
-First, run the development server:
+- 切换圆形扩散、水平展开或柔和淡入，拖动滑块将动画时长调至 200–1200 ms。
+- 展开「查看 HTML 示例」或点击「复制代码」，将结果保存为独立 HTML 文件即可离线试用。禁用剪贴板时，页面会展开并选中代码。
+- 首次加载跟随系统明暗偏好，手动切换后保存在当前站点。关闭本地存储仍可操作。浏览器不支持该 API 或系统启用减少动态效果时立即切换主题。
+- 「重置」恢复默认的圆形扩散与 600 ms 时长，保留当前主题。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## 本地运行
+
+支持 pnpm 和 npm 的锁定安装。同一工作目录中选择一种包管理器。推荐 Node.js 22.13 以上版本与 pnpm 10。
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
+pnpm test
+pnpm typecheck
+pnpm lint
+pnpm build
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+开发和生产预览默认使用同一端口，启动生产预览前请停止开发服务。测试覆盖主题偏好、扩散圆的覆盖范围和可复制示例。浏览器验证可分别用普通模式与减少动态效果模式，检查按钮、键盘、刷新和复制。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 静态预览
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+需要在 `/Silky-view/` 子目录提供静态网页时，构建前将 `STATIC_PREVIEW` 环境变量设为 `1`，将生成的 `out/` 内容放入该子目录。普通开发和 `pnpm start` 请保持变量未设置。

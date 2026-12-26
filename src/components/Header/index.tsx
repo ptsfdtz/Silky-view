@@ -8,7 +8,7 @@ export const Header = () => {
   const { theme, switchTheme } = useThemeContext();
 
   return (
-    <div
+    <header
       className={styles.container}
       style={{
         display: "flex",
@@ -16,14 +16,15 @@ export const Header = () => {
         alignItems: "center",
       }}
     >
-      <h2 className={styles.logo}>PTSFDTZ</h2>
+      <strong className={styles.logo}>PTSFDTZ</strong>
       <ul
         className={styles.list}
         style={{ display: "flex", listStyle: "none" }}
       >
         <li className={styles.item}>
           <Link
-            href={"https://github.com/ptsfdtz/Silky-view"}
+            href="https://github.com/ptsfdtz/Silky-view"
+            aria-label="在 GitHub 查看项目"
             style={{ alignItems: "center", display: "flex" }}
           >
             <svg
@@ -54,7 +55,12 @@ export const Header = () => {
             type="checkbox"
             id="darkmode-toggle"
             className={styles.checkbox}
-            onChange={switchTheme}
+            aria-label="深色主题"
+            role="switch"
+            onChange={(event) => {
+              const box = event.currentTarget.labels?.[0]?.getBoundingClientRect();
+              switchTheme(box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : undefined);
+            }}
             checked={theme === "dark"}
           />
 
@@ -97,6 +103,6 @@ export const Header = () => {
           </label>
         </li>
       </ul>
-    </div>
+    </header>
   );
 };

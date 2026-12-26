@@ -1,19 +1,23 @@
 :root {
+  color-scheme: light;
+  --accent: #1858bd;
   --global-max-width: 1120px;
   --global-background: #fbfbfb;
   --global-header-background: #ffffff;
   --global-text-color: #3c4248;
-  --global-secondary-text-color: #72767a;
+  --global-secondary-text-color: #5e6872;
   --global-secondary-backgroud: #f1f2f3;
   --global-button-backgroud: #e5e5e5;
   --global-line-color: #dbdbdb;
 }
 
 html.dark {
+  color-scheme: dark;
+  --accent: #98c8ff;
   --global-background: #171717;
   --global-header-background: #202020;
   --global-text-color: #e9ecf0;
-  --global-secondary-text-color: #72767a;
+  --global-secondary-text-color: #adb7c3;
   --global-secondary-backgroud: #2b2b2b;
   --global-button-backgroud: #222222;
   --global-line-color: #2b2b2b;
@@ -32,7 +36,11 @@ body {
 }
 
 body {
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, "Microsoft YaHei", sans-serif;
   width: 100%;
   overflow: hidden auto;
 
@@ -43,4 +51,18 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+button, input, select, textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button, input[type=range] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }

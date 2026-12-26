@@ -62,9 +62,15 @@
   transition: 0.3s;
 }
 .checkbox {
-  width: 0;
-  height: 0;
-  visibility: hidden;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.checkbox:focus-visible + label {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
 }
 .checkbox:checked + label {
   background: #242424;
@@ -83,4 +89,16 @@
 }
 .checkbox:checked + label svg.moon {
   fill: #fff;
+}
+
+.logo {
+  font-size: 1.25rem;
+  letter-spacing: -.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .github:hover, .toggle, .toggle::after, .toggle svg {
+    transition: none;
+  }
+  .github:hover { transform: none; }
 }
